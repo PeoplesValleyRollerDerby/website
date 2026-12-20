@@ -1,8 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { pages } from '../data/site';
 ---
-
 <BaseLayout title="Page not found" description="The requested page could not be found.">
-  <h1>Page not found</h1>
-  <p><a href={import.meta.env.BASE_URL}>Return to the homepage</a></p>
+  <div class="wrap section flow">
+    <h1>Page not found</h1>
+    <a class="button" href={pages.home}>Return to the homepage</a>
+  </div>
 </BaseLayout>

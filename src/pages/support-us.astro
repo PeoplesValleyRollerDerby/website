@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { pages, site } from '../data/site';
+
+const options = [
+  {
+    title: 'Loaner gear fund',
+    href: site.gearFund,
+    description: 'Help us put skates, pads, and helmets in the hands of new skaters who need them.',
+  },
+  {
+    title: 'General fund',
+    href: site.generalFund,
+    description: 'Support the day-to-day costs of running a league with sliding scale dues.',
+  },
+  {
+    title: 'League shop',
+    href: site.shop,
+    description: 'Pick up PVRD shirts, stickers, and crafts handmade by league members.',
+  },
+];
+---
+<BaseLayout title="Support Us" description="Support People’s Valley Roller Derby by donating to the loaner gear or general fund, shopping for league merch, volunteering, or sponsoring us.">
+  <div class="wrap section split">
+    <div class="flow">
+      <p class="eyebrow">Community supported</p>
+      <h1>Support us</h1>
+      <p class="lead">Your support helps people take up a team sport without having to buy all their gear or pay full dues up front.</p>
+      <p>People’s Valley Roller Derby is a registered 501(c)(3) nonprofit. We’re run by volunteers, and we welcome new helpers and sponsors.</p>
+      <a class="button" href={pages.contact}>Volunteer or sponsor us <Icon name="arrow" /></a>
+    </div>
+    <div>
+      {options.map(({ title, description, href }) => (
+        <section>
+          <h2><a href={href}>{title} <Icon name="external" /></a></h2>
+          <p>{description}</p>
+        </section>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
+<style>
+  section { border-top: 2px solid var(--ink); padding: 1.5rem 0; }
+  section:last-child { border-bottom: 2px solid var(--ink); }
+  h2 { font-size: clamp(1.7rem, 2.3vw, 2.25rem); }
+  h2 a { display: flex; align-items: center; justify-content: space-between; text-decoration: none; gap: 0.5em; }
+  h2 a:hover { color: var(--accent); }
+  h2 :global(svg) { color: var(--accent); width: 0.85em; }
+  p { margin-top: 0.7rem; }
+</style>

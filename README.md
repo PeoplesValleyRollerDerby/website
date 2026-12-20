@@ -1,7 +1,8 @@
 # People’s Valley Roller Derby
 
-Static website built with Astro, TypeScript, and CSS. The landing page links to
-the [existing league site](https://pioneervalleyrollerderby.com/) during the move.
+Static website built with Astro, TypeScript, Markdown, and CSS. The Home,
+About Us, Join Us, Contact Us, and Support Us pages keep the paths from
+the [league’s original site](https://pioneervalleyrollerderby.com/).
 
 ## Run locally
 
@@ -24,7 +25,8 @@ nvm exec npm run dev
 ```
 
 Open [localhost:4321/website/](http://localhost:4321/website/) or the address
-printed by Astro. Changes appear on save. Stop the server with Ctrl+C.
+printed by Astro. Changes appear on save. Stop a foreground server with Ctrl+C.
+For a background server, run `nvm exec npm run dev -- stop`.
 
 To preview the production build locally:
 
@@ -37,14 +39,28 @@ nvm exec npm run preview
 
 - `src/pages/` defines the routes, including the home page and custom 404.
 - `src/layouts/` and `src/components/` hold the page shell and shared UI.
-- `src/data/site.ts` holds the league name and current website address.
+- `src/data/site.ts` holds practice times, navigation, email, registration,
+  newsletter, video, donation, shop, and social links.
+- `src/content/` holds the league history and name change story in Markdown.
 - `src/styles/` contains global styles and shared CSS variables.
-- `src/assets/` contains imported artwork. Files in `public/` are copied as-is.
+- `src/assets/` contains the original league photos and name change graphic.
+  Astro produces responsive WebP files at build time.
+  Files in `public/` are copied as-is.
 
 The site lives under `/website/` locally and on GitHub Pages. Use
 `import.meta.env.BASE_URL` for internal links and files in `public/`.
-For example, `href={import.meta.env.BASE_URL + 'join-us/'}` will point to
-the join page once it exists.
+Use the `pages` links from `src/data/site.ts` for existing routes.
+
+## Forms and donations
+
+The newsletter form posts directly to Mailchimp. Set `site.newsletter` to the
+public hosted signup URL containing the audience’s `u` and `id` parameters.
+`NewsletterSignup.astro` uses those values for the embedded email form. The
+Contact Us page also links to Mailchimp’s hosted version. No API key is needed.
+
+Open practice registration goes to Monday, the juniors interest list goes to
+Google Forms, and donations and merchandise go to Zeffy. These are live
+destinations even when browsing locally.
 
 ## Publishing
 

@@ -1,31 +1,88 @@
 ---
-import { site } from '../data/site';
----
+import { navigation, pages } from '../data/site';
+import Wordmark from './Wordmark.astro';
+import Icon from './Icon.astro';
 
+const current = Astro.url.pathname;
+---
 <header>
-  <a href={import.meta.env.BASE_URL} aria-label={`${site.name} home`}>PVRD</a>
-  <span>Western Massachusetts</span>
+  <div class="wrap">
+    <Wordmark />
+    <button type="button" hidden aria-controls="main-nav" aria-expanded="false">
+      Menu <Icon name="menu" /><Icon name="close" />
+    </button>
+    <nav id="main-nav" aria-label="Main">
+      {navigation.map(({ label, href }) => (
+        <a href={href} aria-current={current === href ? 'page' : undefined}
+          class:list={{ button: href === pages.support }}>
+          {href === pages.support && <Icon name="heart" />}
+          {label}
+        </a>
+      ))}
+    </nav>
+  </div>
 </header>
+
+<script>
+  const menu = document.querySelector<HTMLButtonElement>('[aria-controls="main-nav"]')!;
+  menu.hidden = false;
+  menu.addEventListener('click', () => {
+    menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') !== 'true'));
+  });
+  menu.closest('header')!.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+      menu.setAttribute('aria-expanded', 'false');
+      menu.focus();
+    }
+  });
+</script>
 
 <style>
   header {
+    border-bottom: 2px solid var(--ink);
+  }
+  .wrap, nav {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 1.25rem 0;
-    border-bottom: 2px solid;
   }
-
-  a {
-    font: 400 2rem / 1 var(--display);
-    transform: skew(-10deg);
+  .wrap { min-height: 5.4rem; padding-block: 1rem; }
+  nav { gap: clamp(1.5rem, 3.4vw, 3.5rem); }
+  nav a:not(.button) {
     text-decoration: none;
+    font-weight: 720;
+    padding: 0.45rem 0;
+    border-bottom: 3px solid transparent;
   }
-
-  span {
-    font-size: clamp(0.65rem, 2.5vw, 0.85rem);
-    font-weight: 750;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+  nav a:not(.button):is([aria-current], :hover) {
+    color: var(--accent);
+    border-color: currentColor;
+  }
+  .button { padding: 0.7rem 1.35rem; gap: 0.6rem; }
+  .button[aria-current] { background: var(--accent); }
+  button { display: none; }
+  @media (max-width: 49rem) {
+    .wrap { flex-wrap: wrap; min-height: 4.5rem; }
+    button:not([hidden]) {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.65rem;
+      background: none;
+      border: 0;
+      color: var(--ink);
+      font-weight: bold;
+    }
+    button :global(svg) { font-size: 1.35rem; }
+    button[aria-expanded="false"] :global(svg:last-child),
+    button[aria-expanded="true"] :global(svg:first-child),
+    button:not([hidden])[aria-expanded="false"] + nav { display: none; }
+    nav {
+      width: 100%;
+      flex-direction: column;
+      align-items: start;
+      gap: 0.5rem;
+      padding-block: 1.5rem 0.5rem;
+    }
   }
 </style>

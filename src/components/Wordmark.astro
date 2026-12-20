@@ -1,0 +1,23 @@
+---
+import { pages, site } from '../data/site';
+---
+<a class="wordmark" href={pages.home} aria-label={site.name + ' home'}>
+  <svg aria-hidden="true" viewBox="0 0 50 36" width="50" height="36">
+    <path d="M0 3h49v8H5Z" fill="currentColor" />
+    <path d="M9 14h40v8H14Z" fill="#f06432" />
+    <path d="M18 25h31v8H23Z" fill="#ffbf3d" />
+  </svg>
+  PVRD
+</a>
+<style>
+  .wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.1em;
+    transform: skew(-11deg);
+    text-decoration: none;
+    font: 400 2.55rem/1 var(--display);
+    letter-spacing: -0.02em;
+  }
+  svg { width: 1em; height: auto; }
+</style>

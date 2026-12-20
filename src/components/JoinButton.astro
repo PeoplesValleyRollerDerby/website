@@ -1,0 +1,8 @@
+---
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+---
+<a class="button" href={site.registration} target="_blank" rel="noopener noreferrer">
+  <slot>Try an open practice</slot> <Icon name="external" />
+  <span class="sr-only">(opens in a new tab)</span>
+</a>

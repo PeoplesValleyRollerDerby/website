@@ -1,0 +1,41 @@
+---
+import { navigation, site } from '../data/site';
+import Wordmark from './Wordmark.astro';
+import Icon from './Icon.astro';
+---
+<footer>
+  <div class="wrap">
+    <div>
+      <Wordmark />
+      <nav aria-label="Footer">
+        {navigation.map(({ href, label }) => <a href={href}>{label}</a>)}
+      </nav>
+    </div>
+    <div>
+      <small>© {new Date().getFullYear()} {site.name}</small>
+      <div class="social">
+        {site.social.map(({ href, label }) => <a href={href}>{label} <Icon name="external" /></a>)}
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer { background: var(--ink); color: var(--paper); }
+  .wrap > div, nav, .social {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 2rem;
+  }
+  .wrap > div { justify-content: space-between; padding-block: 2.5rem; }
+  .wrap > div + div { padding-block: 1.5rem; border-top: 1px solid #ffffff45; }
+  a { text-decoration: none; font-weight: 650; }
+  a:hover { text-decoration: underline; }
+  .social a { display: inline-flex; align-items: center; gap: 0.3em; font-size: 0.9rem; }
+  small { font-size: 0.9rem; }
+  @media (max-width: 49rem) {
+    .wrap > div { flex-direction: column; align-items: start; gap: 1.5rem; }
+    nav { gap: 1rem 1.5rem; }
+  }
+</style>

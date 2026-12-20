@@ -1,80 +1,96 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { site } from '../data/site';
-import skate from '../assets/skate.svg?url';
+import Icon from '../components/Icon.astro';
+import JoinButton from '../components/JoinButton.astro';
+import PracticeSchedule from '../components/PracticeSchedule.astro';
+import { pages } from '../data/site';
+import cheer from '../assets/cheer-circle.png';
+import team from '../assets/league-june-2025.png';
 ---
-
-<BaseLayout description="Find practice times and learn how to join People’s Valley Roller Derby in Western Massachusetts.">
-  <div class="intro">
-    <h1>People’s Valley <span>Roller Derby</span></h1>
-    <img src={skate} width="500" height="440" alt="" />
-    <div>
-      <p>Our new website is on the way. Visit our current site to sign up for an open practice or catch up on league news.</p>
-      <a href={site.currentWebsite}>Visit our current site <span aria-hidden="true">↗</span></a>
+<BaseLayout description="Join People’s Valley Roller Derby, an all-gender recreational league in Western Massachusetts. Find practices in Holyoke and Greenfield and sign up to try derby.">
+  <section class="hero" aria-labelledby="league">
+    <div class="wrap">
+      <div class="intro">
+        <p class="eyebrow">Western Massachusetts</p>
+        <h1 id="league">People’s Valley <span>Roller Derby</span></h1>
+        <p class="summary">We’re an all-gender, volunteer-run roller derby league in Holyoke and Greenfield. All bodies and experience levels welcome.</p>
+        <div class="actions">
+          <JoinButton />
+          <a class="text-link" href={pages.join}>How to join <Icon name="arrow" /></a>
+        </div>
+      </div>
     </div>
-  </div>
+    <div class="photo">
+      <Image class="cheer" src={cheer} alt="PVRD skaters reaching in for a team cheer"
+        widths={[480, 780, 1080, 1367]} sizes="(max-width: 49rem) 100vw, 52vw" priority />
+    </div>
+  </section>
+  <PracticeSchedule />
+  <section class="wrap section split" aria-labelledby="announcement">
+    <Image class="team" src={team} widths={[640, 1000, 1440]}
+      sizes="(max-width: 49rem) 90vw, 43vw" alt="League members and officials together at the rink in June 2025" />
+    <div class="flow">
+      <h2 id="announcement">New name, same PVRD</h2>
+      <p>Pioneer Valley Roller Derby is now People’s Valley Roller Derby. For our 20th anniversary, we chose a name that puts the people who make up our league first.</p>
+      <a class="text-link" href={pages.about + '#our-name'}>The story behind our name <Icon name="arrow" /></a>
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
+  .hero { position: relative; }
   .intro {
-    display: grid;
-    grid-template-columns: 56% 44%;
-    align-items: center;
-    row-gap: 1.5rem;
+    width: 50%;
+    padding-block: clamp(3.25rem, 5.5vw, 6.75rem);
   }
-
   h1 {
-    align-self: end;
+    font-size: min(7.25vw, 6.55rem);
+    margin: 1.25rem 0;
+    line-height: 1.04;
+    transform: skew(-6deg);
+    letter-spacing: -0.015em;
+    width: max-content;
   }
-
-  h1 span {
-    display: block;
-    color: var(--accent);
+  h1 span { color: var(--accent); display: block; }
+  .summary {
+    width: 88%;
+    max-width: 42ch;
+    font-size: clamp(1.04rem, 1.4vw, 1.25rem);
   }
-
-  img {
-    width: 100%;
-    height: auto;
-    grid-area: 1 / 2 / 3 / 3;
-  }
-
-  .intro > div {
-    align-self: start;
-  }
-
-  p {
-    margin: 0 0 1.5rem;
-    max-width: 40ch;
-    font-size: clamp(1rem, 1.4vw, 1.2rem);
-  }
-
-  a {
-    display: inline-flex;
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem clamp(1.2rem, 2.3vw, 2.25rem);
     align-items: center;
-    gap: 1.25rem;
-    padding: 0.9rem 1.4rem;
-    border-radius: 2rem;
-    background: var(--ink);
-    color: var(--paper);
-    font-weight: 700;
-    text-decoration: none;
+    margin-top: 1.9rem;
   }
-
-  a:hover {
-    background: var(--accent);
+  .photo {
+    position: absolute;
+    inset: 0 0 0 49%;
   }
-
-  @media (max-width: 48rem) {
-    .intro {
-      grid-template-columns: 1fr;
-      justify-items: center;
-      text-align: center;
-      row-gap: 1rem;
-    }
-
-    img {
-      grid-area: auto;
-      width: min(60vw, 18rem);
-    }
+  .cheer {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%);
+  }
+  .team { width: 100%; transform: rotate(-2deg); border: 0.5rem solid white; box-shadow: 0 4px 16px #103f3d25; }
+  @media (max-width: 60rem) {
+    .actions { font-size: 0.93rem; }
+  }
+  @media (max-width: 49rem) {
+    .intro { width: 100%; padding-block: 2.75rem 2.25rem; }
+    .summary { width: 100%; }
+    h1 { font-size: min(14.5vw, 6.1rem); }
+    .photo { position: relative; inset: auto; }
+    .cheer { height: min(72vw, 23rem); clip-path: none; }
+    .actions { margin-top: 1.45rem; }
+    .team { order: 1; }
+  }
+  @media (max-width: 27rem) {
+    .actions { column-gap: 1rem; }
+    .actions :global(.button) { padding-inline: 1rem; }
+    .text-link { gap: 0.45rem; }
   }
 </style>

@@ -1,0 +1,52 @@
+---
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+
+// Mailchimp's embedded form uses the public audience IDs, not the hosted page's temporary fields.
+const action = new URL(site.newsletter);
+action.pathname = '/subscribe/post';
+const honeypot = 'b_' + action.searchParams.get('u') + '_' + action.searchParams.get('id');
+---
+<section id="newsletter" aria-labelledby="newsletter-title">
+  <div class="wrap">
+    <div>
+      <h2 id="newsletter-title">PVRD newsletter</h2>
+      <p>Get league news and open practice updates by email.</p>
+    </div>
+    <form action={action.href} method="post">
+      <label class="sr-only" for="newsletter-email">Email address</label>
+      <input id="newsletter-email" type="email" name="EMAIL" autocomplete="email"
+        placeholder="Your email address" required />
+      <div class="sr-only" aria-hidden="true">
+        <input type="text" name={honeypot} tabindex="-1" autocomplete="off" value="" />
+      </div>
+      <button class="button" name="subscribe" type="submit">Subscribe <Icon name="arrow" /></button>
+    </form>
+  </div>
+</section>
+
+<style>
+  section { background: var(--gold); padding-block: clamp(2.5rem, 4.5vw, 4rem); }
+  .wrap, form { display: flex; align-items: center; }
+  .wrap { justify-content: space-between; gap: 2rem; }
+  h2 { font-size: clamp(2.2rem, 3.4vw, 3.3rem); }
+  p { margin-top: 0.6rem; font-size: 1rem; }
+  form { gap: 0.65rem; width: min(50%, 36rem); }
+  input[type="email"] {
+    width: 100%;
+    min-width: 0;
+    border: 2px solid var(--ink);
+    border-radius: 3rem;
+    color: var(--ink);
+    background: var(--paper);
+    padding: calc(0.95rem - 2px) 1.25rem;
+  }
+  input::placeholder { color: #4c605e; }
+  @media (max-width: 57rem) {
+    .wrap { flex-direction: column; align-items: start; gap: 1.25rem; }
+    form { width: 100%; }
+  }
+  @media (max-width: 31rem) {
+    form { flex-direction: column; align-items: stretch; }
+  }
+</style>

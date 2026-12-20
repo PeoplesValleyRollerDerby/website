@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { pages } from '../data/site';
+import { Content as History } from '../content/history.md';
+import { Content as OurName } from '../content/our-name.md';
+import team from '../assets/league-june-2025.png';
+import nameChange from '../assets/name-change.png';
+---
+<BaseLayout title="About Us" description="Meet the volunteer-run, all-gender roller derby league that has been skating in Western Massachusetts since 2006.">
+  <div class="wrap section">
+    <div class="split intro">
+      <div class="flow">
+        <p class="eyebrow">Western Massachusetts</p>
+        <h1>About us</h1>
+      </div>
+      <p class="lead">We’re People’s Valley Roller Derby, an <strong>all-gender</strong> league. As a volunteer-run nonprofit, we work together to make roller derby accessible to anyone who wants to skate, officiate, or help out.</p>
+    </div>
+    <Image class="team" src={team} widths={[640, 1024, 1600, 2560]} sizes="(max-width: 1440px) 89vw, 1280px"
+      alt="PVRD skaters, referees, and volunteers posing together at the rink in June 2025" priority />
+    <section class="split history">
+      <h2>On the track<br /> since 2006</h2>
+      <div class="flow">
+        <History />
+        <a class="text-link" href={pages.join}>Join the league <Icon name="arrow" /></a>
+      </div>
+    </section>
+  </div>
+  <section id="our-name">
+    <div class="wrap section split">
+      <Image src={nameChange} widths={[480, 720, 1280]} sizes="(max-width: 49rem) 89vw, 42vw"
+        alt="The league’s rainbow flaming skate logo with Pioneer crossed out and People’s written above it" />
+      <div class="flow">
+        <h2>Why we changed our name</h2>
+        <OurName />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .intro { grid-template-columns: 2fr 3fr; }
+  .intro strong { color: var(--accent); font-weight: 650; white-space: nowrap; }
+  .team { margin-block: clamp(2.5rem, 5vw, 5rem); width: 100%; }
+  .history { align-items: start; grid-template-columns: 2fr 3fr; }
+  .history h2 { color: var(--accent); }
+  #our-name { background: black; color: var(--paper); }
+  #our-name h2 { color: var(--gold); }
+  @media (max-width: 49rem) {
+    .intro, .history { grid-template-columns: 1fr; gap: 1.5rem; }
+    #our-name img { order: 1; }
+  }
+</style>
