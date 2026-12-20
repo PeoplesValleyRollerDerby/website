@@ -1,0 +1,46 @@
+---
+import { site } from '../data/site';
+import LeagueHeader from '../components/LeagueHeader.astro';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${title} | ${site.name}` : site.name}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
+  </head>
+  <body>
+    <div class="page">
+      <LeagueHeader />
+      <main>
+        <slot />
+      </main>
+    </div>
+  </body>
+</html>
+
+<style>
+  .page {
+    width: min(90%, var(--page-width));
+    margin: auto;
+    min-height: 100svh;
+    display: grid;
+    grid-template-rows: auto 1fr;
+  }
+
+  main {
+    align-self: center;
+    padding-block: clamp(2rem, 6vw, 6rem);
+  }
+</style>

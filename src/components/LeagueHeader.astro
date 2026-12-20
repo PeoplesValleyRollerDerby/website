@@ -1,0 +1,31 @@
+---
+import { site } from '../data/site';
+---
+
+<header>
+  <a href={import.meta.env.BASE_URL} aria-label={`${site.name} home`}>PVRD</a>
+  <span>Western Massachusetts</span>
+</header>
+
+<style>
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 0;
+    border-bottom: 2px solid;
+  }
+
+  a {
+    font: 400 2rem / 1 var(--display);
+    transform: skew(-10deg);
+    text-decoration: none;
+  }
+
+  span {
+    font-size: clamp(0.65rem, 2.5vw, 0.85rem);
+    font-weight: 750;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+</style>

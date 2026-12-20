@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+import skate from '../assets/skate.svg?url';
+---
+
+<BaseLayout description="Find practice times and learn how to join People’s Valley Roller Derby in Western Massachusetts.">
+  <div class="intro">
+    <h1>People’s Valley <span>Roller Derby</span></h1>
+    <img src={skate} width="500" height="440" alt="" />
+    <div>
+      <p>Our new website is on the way. Visit our current site to sign up for an open practice or catch up on league news.</p>
+      <a href={site.currentWebsite}>Visit our current site <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .intro {
+    display: grid;
+    grid-template-columns: 56% 44%;
+    align-items: center;
+    row-gap: 1.5rem;
+  }
+
+  h1 {
+    align-self: end;
+  }
+
+  h1 span {
+    display: block;
+    color: var(--accent);
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+    grid-area: 1 / 2 / 3 / 3;
+  }
+
+  .intro > div {
+    align-self: start;
+  }
+
+  p {
+    margin: 0 0 1.5rem;
+    max-width: 40ch;
+    font-size: clamp(1rem, 1.4vw, 1.2rem);
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 0.9rem 1.4rem;
+    border-radius: 2rem;
+    background: var(--ink);
+    color: var(--paper);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  a:hover {
+    background: var(--accent);
+  }
+
+  @media (max-width: 48rem) {
+    .intro {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      text-align: center;
+      row-gap: 1rem;
+    }
+
+    img {
+      grid-area: auto;
+      width: min(60vw, 18rem);
+    }
+  }
+</style>
