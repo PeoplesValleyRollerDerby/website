@@ -1,13 +1,11 @@
 ---
 import { navigation, pages } from '../data/site';
-import Wordmark from './Wordmark.astro';
 import Icon from './Icon.astro';
 
 const current = Astro.url.pathname;
 ---
 <header>
   <div class="wrap">
-    <Wordmark />
     <button type="button" hidden aria-controls="main-nav" aria-expanded="false">
       Menu <Icon name="menu" /><Icon name="close" />
     </button>
@@ -39,18 +37,19 @@ const current = Astro.url.pathname;
 
 <style>
   header {
-    border-bottom: 2px solid var(--ink);
+    background: var(--paper);
+    font-size: 1.0625rem;
   }
   .wrap, nav {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
   }
-  .wrap { min-height: 5.4rem; padding-block: 1rem; }
+  .wrap { padding-block: 0.65rem; }
   nav { gap: clamp(1.5rem, 3.4vw, 3.5rem); }
   nav a:not(.button) {
     text-decoration: none;
-    font-weight: 720;
+    font-weight: var(--heading-weight);
     padding: 0.45rem 0;
     border-bottom: 3px solid transparent;
   }
@@ -59,6 +58,7 @@ const current = Astro.url.pathname;
     border-color: currentColor;
   }
   .button { padding: 0.7rem 1.35rem; gap: 0.6rem; }
+  .button :global(svg) { color: var(--gold); }
   .button[aria-current] { background: var(--accent); }
   button { display: none; }
   @media (max-width: 49rem) {
@@ -70,7 +70,7 @@ const current = Astro.url.pathname;
       padding: 0.65rem;
       background: none;
       border: 0;
-      color: var(--ink);
+      color: inherit;
       font-weight: bold;
     }
     button :global(svg) { font-size: 1.35rem; }

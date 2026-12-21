@@ -31,7 +31,12 @@ import Icon from './Icon.astro';
     padding-left: 2.9rem;
   }
   dl > div + div { border-left: 1px solid #ffffff50; }
-  dt { position: relative; font: 400 clamp(1.45rem, 2vw, 1.85rem)/1.2 var(--display); text-transform: uppercase; }
+  dt {
+    position: relative;
+    font-size: clamp(1.2rem, 2vw, 1.75rem);
+    font-weight: var(--heading-weight);
+    line-height: 1.2;
+  }
   dt :global(svg) { position: absolute; left: -2.8rem; color: var(--gold); top: 0.08em; width: 1.14em; height: 1.14em; }
   dd { margin: 0.3rem 0 0; font-size: clamp(0.92rem, 1.24vw, 1.1rem); }
   @media (max-width: 60rem) {

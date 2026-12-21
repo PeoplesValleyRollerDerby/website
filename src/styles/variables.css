@@ -3,7 +3,7 @@
   --ink: #103f3d;
   --accent: #bb3818;
   --gold: #ffc24a;
-  --display: 'Anton', Impact, sans-serif;
+  --heading-weight: 720;
   --page-width: 80rem;
   --space: clamp(3.5rem, 6vw, 6rem);
 }

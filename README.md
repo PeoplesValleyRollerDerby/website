@@ -55,8 +55,8 @@ Use the `pages` links from `src/data/site.ts` for existing routes.
 
 The newsletter form posts directly to Mailchimp. Set `site.newsletter` to the
 public hosted signup URL containing the audience’s `u` and `id` parameters.
-`NewsletterSignup.astro` uses those values for the embedded email form. The
-Contact Us page also links to Mailchimp’s hosted version. No API key is needed.
+`NewsletterSignup.astro` uses those values for the embedded email form.
+No API key is needed.
 
 Open practice registration goes to Monday, the juniors interest list goes to
 Google Forms, and donations and merchandise go to Zeffy. These are live

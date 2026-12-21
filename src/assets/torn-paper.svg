@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" preserveAspectRatio="none">
+  <filter id="tear" color-interpolation-filters="sRGB">
+    <feTurbulence baseFrequency=".095 .18" numOctaves="4" result="fibers"/>
+    <feDisplacementMap in="SourceGraphic" in2="fibers" scale="11" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <path filter="url(#tear)" d="M8 21 44 12 68 16 93 9 177 12 240 8 251 16 263 11 318 15
+    355 7 390 10 441 6 519 13 565 7 634 11 686 6 705 10 799 8 842 16 890 10
+    893 58 888 116 894 162 888 196 894 208 890 310 890 350
+    842 344 799 352 705 350 686 354 634 349 565 353 519 347 441 354 390 350 355 353
+    318 345 263 349 251 344 240 352 177 348 93 351 68 344 44 348 8 339
+    6 285 13 238 6 168 12 138 7 88Z"/>
+</svg>

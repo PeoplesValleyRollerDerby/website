@@ -10,7 +10,6 @@ const [mailbox, domain] = site.email.split('@');
 <BaseLayout title="Contact Us" description="Email People’s Valley Roller Derby about joining the league, volunteering, sponsorships, or borrowing gear.">
   <div class="wrap section split">
     <div class="flow">
-      <p class="eyebrow">Get in touch</p>
       <h1>Contact us</h1>
       <p class="lead">Have a question about your first practice, volunteering, or sponsoring the league? Send us an email.</p>
       <a class="email" href={'mailto:' + site.email}>
@@ -20,7 +19,6 @@ const [mailbox, domain] = site.email.split('@');
       <p>Ready to try derby? <a href={pages.join}>See practice times and sign up</a>.</p>
       <div class="links">
         {site.social.map(({ href, label }) => <a class="text-link" href={href}>{label} <Icon name="external" /></a>)}
-        <a class="text-link" href={site.newsletter}>Newsletter on Mailchimp <Icon name="external" /></a>
       </div>
     </div>
     <Image src={cheer} alt="The PVRD team putting their hands together in the center of a cheer circle"
