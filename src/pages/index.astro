@@ -1,18 +1,16 @@
 ---
-import { Image } from 'astro:assets';
+import LeagueLogo from '../components/LeagueLogo.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import PracticeSchedule from '../components/PracticeSchedule.astro';
 import { pages } from '../data/site';
-import logo from '../assets/name-change-transparent.png';
 
 const rainbow = ['#ff8585', '#ffac63', '#ffe16b', '#b7ef70', '#62e9ad', '#69e2ef', '#91bdff', '#c8a6ff', '#ff9bd4'];
 ---
 <BaseLayout description="Join People’s Valley Roller Derby, an all-gender recreational league in Western Massachusetts. Find practices in Holyoke and Greenfield and sign up to try derby.">
   <section class="hero" aria-labelledby="league">
     <h1 id="league" class="banner">
-      <Image src={logo} alt="People’s Valley Roller Derby"
-        widths={[480, 800, 1200, 1565]} sizes="(max-width: 49rem) 92vw, (max-width: 72rem) 68vw, 49rem" priority />
+      <LeagueLogo priority />
     </h1>
     <div class="wrap intro">
       <p>Since 2006, People’s Valley Roller Derby has set a standard of inclusion, as the first flat track roller derby league to offer both women’s and men’s teams and the first to offer an all-/no-gender team. We are a nonprofit, volunteer-run organization with a mission to make roller derby open and accessible to all, and to foster personal growth, equity, and camaraderie in each other, our league, and our wider community. We practice in Holyoke and Greenfield, MA.</p>
@@ -35,12 +33,9 @@ const rainbow = ['#ff8585', '#ffac63', '#ffe16b', '#b7ef70', '#62e9ad', '#69e2ef
 
 <style>
   .banner {
-    background: var(--paper);
     padding-top: clamp(1.5rem, 3vw, 2.5rem);
-  }
-  .banner img {
     margin-inline: auto;
-    width: min(68%, 49rem);
+    width: min(91%, 40rem);
   }
   .intro {
     padding-block: clamp(1.5rem, 2vw, 2rem) clamp(2rem, 3.5vw, 3.5rem);
@@ -49,6 +44,7 @@ const rainbow = ['#ff8585', '#ffac63', '#ffe16b', '#b7ef70', '#62e9ad', '#69e2ef
   .intro p {
     max-width: 76ch;
     margin-inline: auto;
+    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
   }
   .flyer {
     padding-block: clamp(2.5rem, 5vw, 4.5rem);
@@ -108,7 +104,6 @@ const rainbow = ['#ff8585', '#ffac63', '#ffe16b', '#b7ef70', '#62e9ad', '#69e2ef
   }
   .notice a { margin-top: 1.3rem; }
   @media (max-width: 49rem) {
-    .banner img { width: 92%; }
     .intro p { text-align: left; }
   }
   @media (max-width: 27rem) {

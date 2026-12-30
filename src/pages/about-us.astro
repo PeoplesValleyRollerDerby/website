@@ -5,7 +5,7 @@ import { site } from '../data/site';
 import { Content as History } from '../content/history.md';
 import { Content as OurName } from '../content/our-name.md';
 import team from '../assets/league-june-2025.png';
-import nameChange from '../assets/name-change.png';
+import LeagueLogo from '../components/LeagueLogo.astro';
 ---
 <BaseLayout title="About Us" description="Meet the volunteer-run, all-gender roller derby league that has been skating in Western Massachusetts since 2006.">
   <div class="wrap section">
@@ -24,8 +24,9 @@ import nameChange from '../assets/name-change.png';
   </div>
   <section id="our-name">
     <div class="wrap section split">
-      <Image src={nameChange} widths={[480, 720, 1280]} sizes="(max-width: 49rem) 89vw, 42vw"
-        alt="The league’s rainbow flaming skate logo with Pioneer crossed out and People’s written above it" />
+      <div class="name-logo">
+        <LeagueLogo />
+      </div>
       <div class="flow">
         <h2>Why we changed our name</h2>
         <OurName />
@@ -47,10 +48,15 @@ import nameChange from '../assets/name-change.png';
   .team { margin-block: clamp(2.5rem, 5vw, 5rem); width: 100%; }
   .history { align-items: start; grid-template-columns: 2fr 3fr; }
   #our-name { background: black; color: var(--paper); }
+  .name-logo {
+    width: min(100%, 40rem);
+    justify-self: center;
+    transform: translateY(5%);
+  }
   #our-name h2 { color: var(--gold); }
   iframe { width: 100%; aspect-ratio: 16/9; border: 0; }
   @media (max-width: 49rem) {
     .intro, .history { grid-template-columns: 1fr; gap: 1.5rem; }
-    #our-name img, iframe { order: 1; }
+    .name-logo, iframe { order: 1; }
   }
 </style>

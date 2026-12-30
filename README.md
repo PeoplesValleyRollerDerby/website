@@ -43,7 +43,7 @@ nvm exec npm run preview
   newsletter, video, donation, shop, and social links.
 - `src/content/` holds the league history and name change story in Markdown.
 - `src/styles/` contains global styles and shared CSS variables.
-- `src/assets/` contains the original league photos and name change graphic.
+- `src/assets/` contains the league photos and logo.
   Astro produces responsive WebP files at build time.
   Files in `public/` are copied as-is.
 

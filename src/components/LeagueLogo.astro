@@ -1,0 +1,29 @@
+---
+import { site } from '../data/site';
+import logo from '../assets/peoples-valley.png';
+
+interface Props {
+  priority?: boolean;
+  decorative?: boolean;
+}
+
+const { priority, decorative } = Astro.props;
+---
+<span class="logo">
+  <img src={logo.src} width={logo.width} height={logo.height} alt={decorative ? '' : site.name}
+    loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : 'auto'} />
+</span>
+
+<style>
+  .logo {
+    display: block;
+    aspect-ratio: 1;
+    overflow: hidden;
+  }
+  /* Center the square frame within the PNG's uneven transparent margins. */
+  img {
+    max-width: none;
+    width: 170%;
+    transform: translate(-18%, -6.8%);
+  }
+</style>
